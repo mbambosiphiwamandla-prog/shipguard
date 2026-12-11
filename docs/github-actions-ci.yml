@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t .
+      - name: Fixture harness
+        run: python -m shipguard harness
+      - name: Clean app passes the gate
+        run: python -m shipguard scan fixtures/quiet_app --fail-on low
+      - name: Report formats
+        run: |
+          python -m shipguard scan fixtures/vibe_app --format json --out shipguard.json
+          python -m shipguard scan fixtures/vibe_app --format sarif --out shipguard.sarif
+          python -m shipguard scan fixtures/vibe_app --format markdown --out shipguard.md

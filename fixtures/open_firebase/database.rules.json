@@ -1,0 +1,9 @@
+{
+  "rules": {
+    ".read": true,
+    ".write": true,
+    "messages": {
+      "$messageId": { ".validate": "newData.hasChildren(['text'])" }
+    }
+  }
+}

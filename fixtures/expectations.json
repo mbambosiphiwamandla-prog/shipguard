@@ -1,0 +1,56 @@
+{
+  "browser_leak": {
+    "rules": [
+      "SHIP-001",
+      "SHIP-002"
+    ],
+    "note": "A public variable holding the Supabase service key, a public Stripe secret, and a live-looking key in a client module."
+  },
+  "open_firebase": {
+    "rules": [
+      "SHIP-010"
+    ],
+    "note": "Realtime rules open at the root and a Firestore wildcard that allows everything."
+  },
+  "quiet_app": {
+    "rules": [],
+    "note": "RLS on with real predicates, auth inside every route, a gitignored .env, server-only keys."
+  },
+  "rls_gap": {
+    "rules": [
+      "SHIP-003"
+    ],
+    "note": "One table, created and never locked down."
+  },
+  "route_gap": {
+    "rules": [
+      "SHIP-006",
+      "SHIP-008"
+    ],
+    "note": "A route that answers anyone, and a page whose only guard is a browser redirect."
+  },
+  "trusting_input": {
+    "rules": [
+      "SHIP-009",
+      "SHIP-012"
+    ],
+    "note": "A search box pasted into SQL, and a login that accepts the password 'admin'."
+  },
+  "vibe_app": {
+    "rules": [
+      "SHIP-001",
+      "SHIP-002",
+      "SHIP-003",
+      "SHIP-004",
+      "SHIP-005",
+      "SHIP-006",
+      "SHIP-007",
+      "SHIP-008",
+      "SHIP-009",
+      "SHIP-010",
+      "SHIP-011",
+      "SHIP-012"
+    ],
+    "note": "The full set: every rule fires, and the score saturates."
+  }
+}

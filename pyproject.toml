@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shipguard"
+version = "1.0.0"
+description = "Security posture scanner for AI-built web apps: exposed keys, row level security, unauthenticated routes, wildcard CORS, open Firebase rules"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Siphiwamandla Mbambo" }]
+keywords = ["security", "appsec", "sast", "supabase", "firebase", "nextjs", "row-level-security"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+]
+
+[project.scripts]
+shipguard = "shipguard.cli:main"
+
+[tool.setuptools]
+packages = ["shipguard"]

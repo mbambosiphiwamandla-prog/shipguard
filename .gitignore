@@ -1,0 +1,16 @@
+# Fixture apps deliberately contain committed .env files, so .env is NOT ignored
+# here: the harness needs them. ShipGuard reports them on purpose (SHIP-011).
+# Two of them ship their own .gitignore that would exclude their own .env files;
+# those files are part of the test case, so they are force-added and stay tracked.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+demo_app/
+shipguard.sarif
+report.json
+report.md
+.DS_Store
